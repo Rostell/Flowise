@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alquiler de Coches Pequeños Barcelona | Movilidad Urbana Rápida</title>
+    <meta name="description" content="Alquila coches pequeños y ágiles para moverte rápidamente por Barcelona. Los mejores precios y vehículos compactos ideales para la ciudad.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Search Form */
+        .search-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-search {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 20px;
+            background: white;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: #f9f9f9;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        /* Cars Section */
+        .cars-section {
+            padding: 4rem 20px;
+            background: #f5f5f5;
+        }
+
+        .cars-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .car-info {
+            padding: 1.5rem;
+        }
+
+        .car-name {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .car-specs {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .spec {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .car-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .feature-tag {
+            background: #e8eaf6;
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .car-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .price-unit {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        .btn-rent {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-rent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Why Choose Us Section */
+        .why-choose {
+            padding: 4rem 20px;
+            background: white;
+        }
+
+        .why-choose-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .benefit-item {
+            padding: 1.5rem;
+            border-left: 4px solid #667eea;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .benefit-item h3 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 20px 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bbb;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            animation: slideDown 0.3s;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                🚗 BarcelonaRent
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#coches">Coches</a></li>
+                <li><a href="#ventajas">Ventajas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>🏙️ Alquiler de Coches Pequeños en Barcelona</h1>
+            <p>Muévete rápido y fácilmente por la ciudad condal con nuestros vehículos compactos</p>
+
+            <div class="search-form">
+                <form id="searchForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="pickup-location">📍 Punto de recogida</label>
+                            <select id="pickup-location" required>
+                                <option value="">Selecciona ubicación</option>
+                                <option value="sants">Estación Sants</option>
+                                <option value="aeropuerto">Aeropuerto El Prat</option>
+                                <option value="plaza-catalunya">Plaza Catalunya</option>
+                                <option value="sagrada-familia">Sagrada Familia</option>
+                                <option value="port-vell">Port Vell</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="pickup-date">📅 Fecha recogida</label>
+                            <input type="date" id="pickup-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pickup-time">🕐 Hora recogida</label>
+                            <input type="time" id="pickup-time" value="09:00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-date">📅 Fecha devolución</label>
+                            <input type="date" id="return-date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-search">Buscar Coches Disponibles</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="features-container">
+            <h2 class="section-title">¿Por qué coches pequeños para Barcelona?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🅿️</div>
+                    <h3>Fácil Aparcamiento</h3>
+                    <p>Encuentra parking en cualquier rincón de la ciudad con nuestros coches compactos</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Ágil en Tráfico</h3>
+                    <p>Navega rápidamente por las calles estrechas del Gótico y Gràcia</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Económico</h3>
+                    <p>Ahorra en combustible y alquiler con nuestros vehículos eficientes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Eco-friendly</h3>
+                    <p>Menor consumo y emisiones reducidas para cuidar Barcelona</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cars Section -->
+    <section class="cars-section" id="coches">
+        <div class="cars-container">
+            <h2 class="section-title">Nuestra Flota de Coches Compactos</h2>
+            <div class="cars-grid">
+                <!-- Car 1 -->
+                <div class="car-card">
+                    <div class="car-image">🚗</div>
+                    <div class="car-info">
+                        <h3 class="car-name">Fiat 500</h3>
+                        <div class="car-specs">
+                            <span class="spec">👥 4 personas</span>
+                            <span class="spec">🧳 2 maletas</span>
+                            <span class="spec">⚙️ Manual</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="feature-tag">A/C</span>
+                            <span class="feature-tag">Bluetooth</span>
+                            <span class="feature-tag">USB</span>
+                        </div>
+                        <div class="car-price">
+                            <div>
+                                <div class="price">25€<span class="price-unit">/día</span></div>
+                            </div>
+                            <button class="btn-rent" onclick="rentCar('Fiat 500', 25)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="car-card">
+                    <div class="car-image">🚙</div>
+                    <div class="car-info">
+                        <h3 class="car-name">Toyota Aygo</h3>
+                        <div class="car-specs">
+                            <span class="spec">👥 4 personas</span>
+                            <span class="spec">🧳 2 maletas</span>
+                            <span class="spec">⚙️ Manual</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="feature-tag">A/C</span>
+                            <span class="feature-tag">GPS</span>
+                            <span class="feature-tag">Bluetooth</span>
+                        </div>
+                        <div class="car-price">
+                            <div>
+                                <div class="price">28€<span class="price-unit">/día</span></div>
+                            </div>
+                            <button class="btn-rent" onclick="rentCar('Toyota Aygo', 28)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="car-card">
+                    <div class="car-image">🚗</div>
+                    <div class="car-info">
+                        <h3 class="car-name">Smart ForTwo</h3>
+                        <div class="car-specs">
+                            <span class="spec">👥 2 personas</span>
+                            <span class="spec">🧳 2 maletas</span>
+                            <span class="spec">⚙️ Automático</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="feature-tag">A/C</span>
+                            <span class="feature-tag">Parking Sensor</span>
+                            <span class="feature-tag">Eléctrico</span>
+                        </div>
+                        <div class="car-price">
+                            <div>
+                                <div class="price">35€<span class="price-unit">/día</span></div>
+                            </div>
+                            <button class="btn-rent" onclick="rentCar('Smart ForTwo', 35)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 4 -->
+                <div class="car-card">
+                    <div class="car-image">🚙</div>
+                    <div class="car-info">
+                        <h3 class="car-name">Renault Twingo</h3>
+                        <div class="car-specs">
+                            <span class="spec">👥 4 personas</span>
+                            <span class="spec">🧳 2 maletas</span>
+                            <span class="spec">⚙️ Manual</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="feature-tag">A/C</span>
+                            <span class="feature-tag">Bluetooth</span>
+                            <span class="feature-tag">Radio</span>
+                        </div>
+                        <div class="car-price">
+                            <div>
+                                <div class="price">24€<span class="price-unit">/día</span></div>
+                            </div>
+                            <button class="btn-rent" onclick="rentCar('Renault Twingo', 24)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 5 -->
+                <div class="car-card">
+                    <div class="car-image">🚗</div>
+                    <div class="car-info">
+                        <h3 class="car-name">Peugeot 108</h3>
+                        <div class="car-specs">
+                            <span class="spec">👥 4 personas</span>
+                            <span class="spec">🧳 2 maletas</span>
+                            <span class="spec">⚙️ Manual</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="feature-tag">A/C</span>
+                            <span class="feature-tag">Techo Solar</span>
+                            <span class="feature-tag">USB</span>
+                        </div>
+                        <div class="car-price">
+                            <div>
+                                <div class="price">26€<span class="price-unit">/día</span></div>
+                            </div>
+                            <button class="btn-rent" onclick="rentCar('Peugeot 108', 26)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car 6 -->
+                <div class="car-card">
+                    <div class="car-image">🚙</div>
+                    <div class="car-info">
+                        <h3 class="car-name">Volkswagen Up!</h3>
+                        <div class="car-specs">
+                            <span class="spec">👥 4 personas</span>
+                            <span class="spec">🧳 2 maletas</span>
+                            <span class="spec">⚙️ Manual</span>
+                        </div>
+                        <div class="car-features">
+                            <span class="feature-tag">A/C</span>
+                            <span class="feature-tag">GPS</span>
+                            <span class="feature-tag">Bluetooth</span>
+                        </div>
+                        <div class="car-price">
+                            <div>
+                                <div class="price">29€<span class="price-unit">/día</span></div>
+                            </div>
+                            <button class="btn-rent" onclick="rentCar('Volkswagen Up!', 29)">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose" id="ventajas">
+        <div class="why-choose-container">
+            <h2 class="section-title">Ventajas de Alquilar con Nosotros</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h3>✓ Sin Depósito</h3>
+                    <p>No necesitas dejar depósito para alquilar nuestros coches</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>✓ Cancelación Gratuita</h3>
+                    <p>Cancela tu reserva hasta 24h antes sin coste</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>✓ Seguro Completo</h3>
+                    <p>Todos nuestros vehículos incluyen seguro a todo riesgo</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>✓ Kilometraje Ilimitado</h3>
+                    <p>Conduce todo lo que necesites por Barcelona y alrededores</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>✓ Asistencia 24/7</h3>
+                    <p>Soporte telefónico disponible las 24 horas del día</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>✓ Recogida Flexible</h3>
+                    <p>Múltiples puntos de recogida por toda Barcelona</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>BarcelonaRent</h3>
+                <p>Tu solución de movilidad urbana en Barcelona. Coches pequeños, grandes aventuras.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#coches">Nuestra Flota</a></li>
+                    <li><a href="#ventajas">Ventajas</a></li>
+                    <li><a href="#">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>📞 +34 932 123 456</li>
+                    <li>📧 info@barcelonarent.com</li>
+                    <li>📍 Av. Diagonal 123, Barcelona</li>
+                    <li>🕐 Lun-Dom: 7:00 - 22:00</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Puntos de Recogida</h3>
+                <ul>
+                    <li>Aeropuerto El Prat</li>
+                    <li>Estación Sants</li>
+                    <li>Plaza Catalunya</li>
+                    <li>Sagrada Familia</li>
+                    <li>Port Vell</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 BarcelonaRent. Todos los derechos reservados. | Diseñado para la movilidad urbana de Barcelona</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 style="color: #667eea; margin-bottom: 1rem;">Confirmar Reserva</h2>
+            <div id="bookingDetails"></div>
+            <button class="btn-search" onclick="confirmBooking()" style="width: 100%; margin-top: 1rem;">
+                Confirmar Reserva
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('pickup-date').setAttribute('min', today);
+        document.getElementById('return-date').setAttribute('min', today);
+
+        // Update return date minimum when pickup date changes
+        document.getElementById('pickup-date').addEventListener('change', function() {
+            document.getElementById('return-date').setAttribute('min', this.value);
+        });
+
+        // Search form submission
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const pickupLocation = document.getElementById('pickup-location').value;
+            const pickupDate = document.getElementById('pickup-date').value;
+            const pickupTime = document.getElementById('pickup-time').value;
+            const returnDate = document.getElementById('return-date').value;
+
+            // Scroll to cars section
+            document.getElementById('coches').scrollIntoView({ behavior: 'smooth' });
+
+            // Show notification
+            alert(`Buscando coches disponibles en ${pickupLocation} del ${pickupDate} al ${returnDate}`);
+        });
+
+        // Rent car function
+        let selectedCar = {};
+
+        function rentCar(carName, price) {
+            const pickupDate = document.getElementById('pickup-date').value;
+            const returnDate = document.getElementById('return-date').value;
+            const pickupLocation = document.getElementById('pickup-location').value;
+
+            if (!pickupDate || !returnDate || !pickupLocation) {
+                alert('Por favor, completa el formulario de búsqueda primero');
+                document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            // Calculate days
+            const date1 = new Date(pickupDate);
+            const date2 = new Date(returnDate);
+            const diffTime = Math.abs(date2 - date1);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) || 1;
+            const totalPrice = price * diffDays;
+
+            selectedCar = {
+                name: carName,
+                pricePerDay: price,
+                days: diffDays,
+                total: totalPrice,
+                pickup: pickupLocation,
+                pickupDate: pickupDate,
+                returnDate: returnDate
+            };
+
+            // Show modal
+            const bookingDetails = `
+                <p><strong>Coche:</strong> ${carName}</p>
+                <p><strong>Recogida:</strong> ${pickupLocation}</p>
+                <p><strong>Desde:</strong> ${pickupDate}</p>
+                <p><strong>Hasta:</strong> ${returnDate}</p>
+                <p><strong>Duración:</strong> ${diffDays} día(s)</p>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #e0e0e0;">
+                <p style="font-size: 1.2rem;"><strong>Total:</strong> <span style="color: #667eea; font-size: 1.5rem;">${totalPrice}€</span></p>
+            `;
+
+            document.getElementById('bookingDetails').innerHTML = bookingDetails;
+            document.getElementById('bookingModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        function confirmBooking() {
+            alert(`¡Reserva confirmada! Tu ${selectedCar.name} estará listo en ${selectedCar.pickup}. Total: ${selectedCar.total}€\n\nRecibirás un email de confirmación en breve.`);
+            closeModal();
+            // Reset form
+            document.getElementById('searchForm').reset();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
